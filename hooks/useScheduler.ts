@@ -14,28 +14,21 @@ export function useScheduler() {
   const [dateKey, setDateKey] = useState(() => toDateKey(new Date()));
   const [mode, setMode] = useState<Mode>("day");
 
-  // load from localStorage
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) setStore(JSON.parse(raw));
-    } catch {
-      // ignore corrupted storage
-    }
+    } catch {}
     setLoaded(true);
   }, []);
 
-  // save to localStorage
   useEffect(() => {
     if (!loaded) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-    } catch {
-      // storage full or blocked
-    }
+    } catch {}
   }, [store, loaded]);
 
-  // ---------- derived state ----------
   const todayKey = toDateKey(new Date());
   const isToday = dateKey === todayKey;
   const isPast = dateKey < todayKey;
@@ -47,12 +40,11 @@ export function useScheduler() {
     : (store.overrides[dateKey] ?? store.template);
   const doneIds = store.completed[dateKey] ?? [];
 
-  const canEdit = inTemplate || !isPast; // past days are view-only
-  const canCheck = !inTemplate && isToday; // only today can be checked off
+  const canEdit = inTemplate || !isPast;
+  const canCheck = !inTemplate && isToday;
 
   const schedule = buildSchedule(plan, store.breakMin);
 
-  // progress only counts real tasks, not routines
   const mainTasks = plan.tasks.filter((t) => !isRoutine(t));
   const mainDone = mainTasks.filter((t) => doneIds.includes(t.id));
   const progress = {
@@ -62,8 +54,6 @@ export function useScheduler() {
     doneMin: mainDone.reduce((a, t) => a + t.duration, 0),
   };
 
-  // ---------- actions ----------
-  // edits whichever plan is currently active (template, or this day's copy)
   function updatePlan(fn: (p: DayPlan) => DayPlan) {
     setStore((s) => {
       if (mode === "template") return { ...s, template: fn(s.template) };

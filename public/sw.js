@@ -36,7 +36,6 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Pages: network first, fall back to the cached copy when offline
   if (req.mode === "navigate") {
     event.respondWith(
       fetch(req)
@@ -46,7 +45,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Static files: cache first
   if (
     url.pathname.startsWith("/_next/static/") ||
     url.pathname.startsWith("/icons/")

@@ -58,7 +58,6 @@ export default function TaskScheduler() {
           </p>
         </header>
 
-        {/* Date nav (replaced by a title while editing the template) */}
         {inTemplate ? (
           <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-3 text-center font-semibold">
             Your daily template
@@ -74,7 +73,6 @@ export default function TaskScheduler() {
           />
         )}
 
-        {/* Mode + day actions */}
         <div className="flex flex-wrap items-center gap-2">
           <ModeToggle mode={mode} onChange={setMode} />
           {!inTemplate && hasOverride && canEdit && (

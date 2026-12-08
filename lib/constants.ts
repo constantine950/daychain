@@ -1,7 +1,7 @@
 import type { Store } from "@/lib/types";
 
 export const TITLE_MAX = 40;
-export const DURATION_MAX = 720; // minutes
+export const DURATION_MAX = 720;
 export const STORAGE_KEY = "task-scheduler-v2";
 
 export const DEFAULT_STORE: Store = {

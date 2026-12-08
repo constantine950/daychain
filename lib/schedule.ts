@@ -3,10 +3,6 @@ import type { DayPlan, ScheduledTask, Task } from "@/lib/types";
 
 export const isRoutine = (t: Task) => t.kind === "routine";
 
-/**
- * Chains tasks from the plan's start time. Fixed-time tasks jump to their
- * pinned time; free gaps and overlaps are flagged on the task.
- */
 export function buildSchedule(plan: DayPlan, breakMin: number) {
   let cursor = toMinutes(plan.startTime);
   let prevEnd = -1;
@@ -19,8 +15,8 @@ export function buildSchedule(plan: DayPlan, breakMin: number) {
     if (t.fixedTime) {
       const fixed = toMinutes(t.fixedTime);
       start = fixed;
-      gap = Math.max(0, fixed - cursor); // free time before this task
-      conflict = fixed < prevEnd; // overlaps the task before it
+      gap = Math.max(0, fixed - cursor);
+      conflict = fixed < prevEnd;
     }
 
     const end = start + t.duration;
